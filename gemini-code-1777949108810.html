@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Trip 2026 - Kyushu</title>
+    <script src="https://kit.fontawesome.com/your-icon-font.js"></script> <!-- 建議使用 FontAwesome -->
+    <style>
+        :root {
+            --ice-blue: #eef7ff;
+            --deep-blue: #2c5282;
+            --accent-blue: #90cdf4;
+            --bg-extend: #d9e6f2; /* 依照圖片底色延伸的色彩 */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-extend);
+            color: #333;
+        }
+
+        /* 1. 頁首 Banner 與 圖片容器 */
+        .header-banner {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .header-banner img {
+            width: 1920px;
+            height: 400px;
+            object-fit: cover;
+            object-position: center bottom;
+            display: block;
+        }
+
+        /* 5. 圓弧銜接技術 */
+        .header-curved-bottom {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            background: white;
+            border-radius: 30px 30px 0 0;
+        }
+
+        /* 導航分頁按鈕 (Floating over Header) */
+        .nav-tabs {
+            position: absolute;
+            bottom: 50px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .nav-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-blue);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* 主內容區域 (負邊距向上拉動) */
+        .main-content {
+            position: relative;
+            margin-top: -10px; /* 創造無縫感 */
+            background: white;
+            min-height: 100vh;
+            padding: 20px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        /* 1(1) 日期選單：橫向滑動 */
+        .date-scroller {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .date-card {
+            min-width: 60px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 15px;
+            background: var(--ice-blue);
+        }
+
+        .date-card .day { font-size: 14px; color: var(--deep-blue); font-weight: bold; }
+        .date-card .date { font-size: 18px; font-weight: 900; }
+
+        /* 行程卡片樣式 */
+        .itinerary-card {
+            background: #fff;
+            border-left: 4px solid var(--accent-blue);
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .transport-time {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        /* 浮動新增按鈕 */
+        .fab-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--deep-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        .weather-info {
+            background: linear-gradient(to right, #e0f2fe, #fff);
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頁首區塊 -->
+    <div class="header-banner">
+        <img src="pic" alt="Family Trip Banner" onerror="this.src='https://images.unsplash.com/photo-1528150177508-7cc0c36cda5c?auto=format&fit=crop&w=1920&q=80';">
+        
+        <!-- Tab 按鈕以 ICON 方式呈現 -->
+        <div class="nav-tabs">
+            <div class="nav-item" title="每日行程表"><i class="fas fa-map-marker-alt">📍</i></div>
+            <div class="nav-item" title="資訊"><i class="fas fa-info-circle">ℹ️</i></div>
+            <div class="nav-item" title="購物清單"><i class="fas fa-shopping-basket">🧺</i></div>
+            <div class="nav-item" title="花費"><i class="fas fa-coins">💰</i></div>
+        </div>
+
+        <div class="header-curved-bottom"></div>
+    </div>
+
+    <!-- 主內容區 -->
+    <div class="main-content">
+        
+        <!-- 1(1) 橫向日期選單 -->
+        <div class="date-scroller">
+            <div class="date-card">
+                <div class="day">FRI</div>
+                <div class="date">15</div>
+            </div>
+            <div class="date-card active" style="background: var(--deep-blue); color: #fff;">
+                <div class="day" style="color: #fff;">SAT</div>
+                <div class="date">16</div>
+            </div>
+            <div class="date-card">
+                <div class="day">SUN</div>
+                <div class="date">17</div>
+            </div>
+            <!-- 更多日期... -->
+        </div>
+
+        <!-- 1(10) 天氣資訊 -->
+        <div class="weather-info">
+            <span>☀️</span>
+            <span>福岡 18°C</span>
+            <span style="color: #666; font-size: 12px;">體感 16°C</span>
+        </div>
+
+        <!-- 行程列表 -->
+        <div class="itinerary-list">
+            <!-- 航班資訊 (特殊呈現) -->
+            <div class="itinerary-card" style="background: var(--ice-blue); border-left: 4px solid var(--deep-blue);">
+                <div style="font-weight: bold; color: var(--deep-blue);">✈️ KUL T1 → FUK</div>
+                <div style="font-size: 13px; margin-top: 5px;">20:00 出發 | 07:35 抵達</div>
+            </div>
+
+            <!-- 交通時間 -->
+            <div class="transport-time">🚗 1 hr 30 mins</div>
+
+            <!-- 一般景點卡片 -->
+            <div class="itinerary-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div style="font-weight: bold; font-size: 16px;">豆田町商店街 (Mamedamachi)</div>
+                    <a href="https://maps.google.com" style="text-decoration: none;">🗺️</a>
+                </div>
+                <div style="font-size: 12px; color: #666; margin: 4px 0;">🕒 10:00 - 11:30 | 🎫 免費</div>
+                <div style="font-size: 13px; color: #444; background: #f9f9f9; padding: 8px; border-radius: 5px; margin-top: 8px;">
+                    💡 穿越江戶時代的復古街道，推薦老街木屋與和風小店。
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 1(5) 右下角新增按鈕 -->
+    <div class="fab-button">+</div>
+
+</body>
+</html>
